@@ -14,6 +14,7 @@ class PaymentController extends Controller
     public function store(Request $request, Pesanan $pesanan)
     {
         $this->authorize('kelola', $pesanan);
+
         $data = $request->validate([
             'metode_pembayaran' => ['required', 'in:transfer,qris'],
             'bukti' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:5120'],
